@@ -10,10 +10,45 @@ function getComputerChoice(){
         return "scissors";
     }
 }
-console.log(getComputerChoice());
 
 function getHumanChoice(){
     let humChoice = prompt("enter rock , paper , or scissors.");
-    return humChoice;
+    return humChoice.toLowerCase();
 }
-console.log(getHumanChoice());
+
+
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanChoice,computerChoice){
+    console.log(`human chose ${humanChoice} , computer chose ${computerChoice}`);
+    if(humanChoice === "rock" && computerChoice === "paper" || humanChoice === "paper" && computerChoice === "scissors" || humanChoice === "scissors" && computerChoice === "rock"){
+        console.log("computer wins !");
+        computerScore++;
+    }else if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "paper" || humanChoice === "rock" && computerChoice === "scissors"){
+        console.log("human wins !");
+        humanScore++;
+    }else{
+        console.log("it's a tie !");
+    }
+}
+
+function playGame(){
+    for(let i = 0; i < 5; i++){
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+    if(humanScore > computerScore){
+        console.log("human wins!");
+        console.log(`score is ${humanScore} for human and ${computerScore} for computer.`);
+    }else if(computerScore > humanScore){
+        console.log("computer wins!");
+        console.log(`score is ${computerScore} for computer and ${humanScore} for human.`);
+    }else{
+        console.log("it's a tie!");
+        console.log(`score is ${humanScore} for human and ${computerScore} for computer.`);
+    }
+}
+
+playGame();
