@@ -10,26 +10,31 @@ function getComputerChoice(){
         return "scissors";
     }
 }
-
+let humanChoice = null;
 function getHumanChoice(){
-    let humChoice = prompt("enter rock , paper , or scissors.");
-    return humChoice.toLowerCase();
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            humanChoice = button.id;
+        });
+    });
 }
-
 
 let humanScore = 0;
 let computerScore = 0;
+const f_results = document.querySelector("#final-result");
+const results = document.querySelector("#result");
 
 function playRound(humanChoice,computerChoice){
-    console.log(`human chose ${humanChoice} , computer chose ${computerChoice}`);
+    results.textContent = `human chose ${humanChoice} , computer chose ${computerChoice}`;
     if(humanChoice === "rock" && computerChoice === "paper" || humanChoice === "paper" && computerChoice === "scissors" || humanChoice === "scissors" && computerChoice === "rock"){
-        console.log("computer wins !");
+        f_results.textContent = "computer wins !";
         computerScore++;
     }else if(humanChoice === "paper" && computerChoice === "rock" || humanChoice === "scissors" && computerChoice === "paper" || humanChoice === "rock" && computerChoice === "scissors"){
-        console.log("human wins !");
+        f_results.textContent = "human wins !";
         humanScore++;
     }else{
-        console.log("it's a tie !");
+        f_results.textContent = "it's a tie !";
     }
 }
 
@@ -40,14 +45,14 @@ function playGame(){
         playRound(humanSelection, computerSelection);
     }
     if(humanScore > computerScore){
-        console.log("human wins!");
-        console.log(`score is ${humanScore} for human and ${computerScore} for computer.`);
+        f_results.textContent ="human wins!";
+        results.textContent = `score is ${humanScore} for human and ${computerScore} for computer.`;
     }else if(computerScore > humanScore){
-        console.log("computer wins!");
-        console.log(`score is ${computerScore} for computer and ${humanScore} for human.`);
+        f_results.textContent ="computer wins!";
+        results.textContent = `score is ${computerScore} for computer and ${humanScore} for human.`;
     }else{
-        console.log("it's a tie!");
-        console.log(`score is ${humanScore} for human and ${computerScore} for computer.`);
+        f_results.textContent ="it's a tie!";
+        results.textContent = `score is ${humanScore} for human and ${computerScore} for computer.`;
     }
 }
 
